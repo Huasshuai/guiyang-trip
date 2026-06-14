@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎤 GAI REAL G 贵阳演唱会 · 两日游计划</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #0a0a0a;
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+a { color: #448aff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #1a0000 0%, #2d0a0a 30%, #0d0d0d 70%, #1a0a00 100%);
+  padding: 50px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,50,0,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 30%, rgba(255,200,0,0.05) 0%, transparent 40%);
+  animation: glow 6s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-20px, 20px); }
+}
+.hero-content { position: relative; z-index: 1; }
+.hero .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #ff6b35;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff4500, #ff6b35, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+.hero .subtitle { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.hero .date { font-size: 14px; color: rgba(255,255,255,0.5); }
+.hero .date span { color: #ff6b35; }
+.couple-tag {
+  display: flex; justify-content: center; gap: 10px;
+  margin: 16px 0; flex-wrap: wrap;
+}
+.couple-tag span {
+  background: rgba(255,255,255,0.06);
+  padding: 5px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Concert Card */
+.concert-card {
+  margin: -30px 16px 20px;
+  background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+  border: 1px solid rgba(255,69,0,0.3);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 40px rgba(255,69,0,0.15);
+}
+.concert-card .label { font-size: 11px; color: #ff6b35; letter-spacing: 3px; margin-bottom: 6px; }
+.concert-card h2 { font-size: 20px; margin-bottom: 2px; }
+.concert-card .artist { color: rgba(255,255,255,0.4); font-size: 13px; margin-bottom: 14px; }
+.concert-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.concert-info-item {
+  background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px;
+}
+.concert-info-item .icon { font-size: 18px; margin-bottom: 2px; }
+.concert-info-item .val { font-size: 14px; font-weight: 600; }
+.concert-info-item .desc { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* Section */
+.section { padding: 24px 16px 6px; }
+.section-title {
+  font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px; margin-bottom: 2px;
+}
+.section-title .emoji { font-size: 22px; }
+.section-desc { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+
+/* Day Card */
+.day-card {
+  background: #121212;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  margin: 0 16px 16px;
+  overflow: hidden;
+}
+.day-header {
+  padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.day-header .day-num { font-size: 16px; font-weight: 700; }
+.day-header .day-date { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.day-header .day-vibe {
+  font-size: 11px; color: #ff6b35;
+  background: rgba(255,69,0,0.1);
+  padding: 2px 8px; border-radius: 10px;
+}
+
+/* Timeline */
+.timeline { padding: 6px 0; }
+.timeline-item {
+  display: flex; padding: 8px 18px; gap: 10px; position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 33px; top: 36px; bottom: -8px;
+  width: 2px;
+  background: rgba(255,255,255,0.06);
+}
+.timeline-item:last-child::before { display: none; }
+
+.time-col { width: 55px; flex-shrink: 0; text-align: right; padding-top: 2px; }
+.time-col .time { font-size: 12px; font-weight: 600; color: #ff6b35; }
+.time-col .subtime { font-size: 10px; color: rgba(255,255,255,0.3); }
+
+.dot-col {
+  width: 14px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; padding-top: 5px;
+}
+.dot-col .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ff6b35;
+  border: 2px solid #1a1a1a;
+  box-shadow: 0 0 0 2px rgba(255,69,0,0.3);
+}
+.dot-col .dot.orange { background: #ff6b35; }
+.dot-col .dot.gold { background: #ffd700; }
+.dot-col .dot.green { background: #00c853; }
+.dot-col .dot.purple { background: #b388ff; }
+.dot-col .dot.red { background: #ff1744; }
+.dot-col .dot.blue { background: #448aff; }
+
+.content-col { flex: 1; padding-top: 1px; }
+.content-col .title { font-size: 14px; font-weight: 600; margin-bottom: 1px; }
+.content-col .desc { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+.content-col .addr {
+  font-size: 11px; color: rgba(255,255,255,0.35);
+  margin-bottom: 6px; padding-left: 0;
+}
+.tag {
+  display: inline-block; font-size: 10px; padding: 2px 7px;
+  border-radius: 6px; margin-right: 3px; margin-bottom: 3px;
+}
+.tag.food { background: rgba(255,107,53,0.15); color: #ff6b35; }
+.tag.spot { background: rgba(68,138,255,0.15); color: #448aff; }
+.tag.map { background: rgba(0,200,83,0.15); color: #00c853; }
+.tag.transport { background: rgba(255,215,0,0.15); color: #ffd700; }
+.tag.concert-t { background: rgba(255,23,68,0.15); color: #ff1744; }
+
+.map-link {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; color: #448aff;
+  text-decoration: none; margin-top: 2px;
+  padding: 3px 8px;
+  background: rgba(68,138,255,0.1);
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.map-link:hover { background: rgba(68,138,255,0.2); }
+
+/* Food Grid */
+.food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 16px; }
+.food-card {
+  background: #121212; border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 14px;
+}
+.food-card .food-icon { font-size: 24px; margin-bottom: 4px; }
+.food-card .food-name { font-size: 14px; font-weight: 600; margin-bottom: 1px; }
+.food-card .food-desc { font-size: 11px; color: rgba(255,255,255,0.4); }
+.food-card .food-addr { font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 4px; }
+.food-card .food-rating { font-size: 11px; color: #ffd700; margin-top: 2px; }
+
+/* Tips */
+.tips-section {
+  margin: 0 16px 16px;
+  background: linear-gradient(135deg, #1a1a1a, #121212);
+  border: 1px solid rgba(255,215,0,0.15);
+  border-radius: 16px; padding: 18px;
+}
+.tips-section h3 { font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.tip-item { display: flex; gap: 8px; margin-bottom: 8px; font-size: 12px; color: rgba(255,255,255,0.6); }
+.tip-item .tip-icon { flex-shrink: 0; }
+
+/* Footer */
+.footer { text-align: center; padding: 24px 16px; color: rgba(255,255,255,0.15); font-size: 11px; }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 28px; }
+  .food-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="badge">🎤 华帅 & 💕 舒宝(杨舒) · 贵阳之旅</div>
+    <h1>GAI · REAL G</h1>
+    <div class="subtitle">贵阳演唱会 · 两日游计划</div>
+    <div class="date">📅 <span>7月4日（周六）</span> — <span>7月5日（周日）</span></div>
+    <div class="couple-tag">
+      <span>🚄 昆明→贵阳</span>
+      <span>🏨 佳兰智能影院酒店</span>
+      <span>🎤 GAI演唱会</span>
+    </div>
+  </div>
+</div>
+
+<!-- Concert Card -->
+<div class="concert-card">
+  <div class="label">🔥 演唱会信息</div>
+  <h2>GAI周延「REAL G」巡回演唱会</h2>
+  <div class="artist">—— 中文说唱 · 西南唯一体育场站</div>
+  <div class="concert-info-grid">
+    <div class="concert-info-item">
+      <div class="icon">📅</div>
+      <div class="val">7月4日 19:30</div>
+      <div class="desc">周六晚上</div>
+    </div>
+    <div class="concert-info-item">
+      <div class="icon">📍</div>
+      <div class="val">贵阳奥体中心体育场</div>
+      <div class="desc">观山湖区云潭南路</div>
+    </div>
+    <div class="concert-info-item">
+      <div class="icon">💰</div>
+      <div class="val">门票已买 ✅</div>
+      <div class="desc">两张！和舒宝一起去看 🎉</div>
+    </div>
+    <div class="concert-info-item">
+      <div class="icon">🚕</div>
+      <div class="val">酒店→奥体 约15min</div>
+      <div class="desc">打车即可到达</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 1 ===== -->
+<div class="section">
+  <div class="section-title"><span class="emoji">🗓️</span> Day 1 · 7月4日（周六）</div>
+  <div class="section-desc">🚄 早昆明出发 → 🏨 入住 → 🌳 观山湖 → 🍜 逛吃 → 🎤 GAI演唱会</div>
+</div>
+
+<!-- Arrival -->
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-num">🚄 上午 · 昆明→贵阳</div>
+      <div class="day-date">07:00 - 09:30</div>
+    </div>
+    <div class="day-vibe">向贵阳出发！</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">07:00</div></div>
+      <div class="dot-col"><div class="dot blue"></div></div>
+      <div class="content-col">
+        <div class="title">🚄 昆明南站 → 贵阳北站</div>
+        <div class="desc">高铁约2h，班次很多（7-8点发车）。建议提前买好往返票</div>
+        <div class="addr">📍 昆明南站：昆明市呈贡区吴家营街道</div>
+        <div class="addr">📍 贵阳北站：贵阳市观山湖区甲秀北路</div>
+        <span class="tag transport">🚄 约¥212/人 · 2h</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">09:00</div></div>
+      <div class="dot-col"><div class="dot green"></div></div>
+      <div class="content-col">
+        <div class="title">🏨 入住 · 佳兰智能影院酒店</div>
+        <div class="desc">观山湖会展中心省人民医院店。打车约15分钟即到，放行李稍作休整</div>
+        <div class="addr">📍 贵阳市观山湖区 · 近会展中心/省人民医院</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Daytime -->
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-num">🌤️ 白天 · 观山湖逛吃</div>
+      <div class="day-date">10:00 - 17:30</div>
+    </div>
+    <div class="day-vibe">和舒宝慢慢逛~</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">10:00</div></div>
+      <div class="dot-col"><div class="dot green"></div></div>
+      <div class="content-col">
+        <div class="title">🌳 观山湖公园</div>
+        <div class="desc">酒店步行可达，免费！7月荷花盛开，和舒宝散步拍照超浪漫~</div>
+        <div class="addr">📍 贵阳市观山湖区金阳新区观山大桥（地铁1号线观山湖公园站）</div>
+        <span class="tag spot">🎫 免费 · 全天开放</span>
+        <a class="map-link" href="https://uri.amap.com/marker?position=106.6186,26.6478&name=观山湖公园" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">12:00</div></div>
+      <div class="dot-col"><div class="dot orange"></div></div>
+      <div class="content-col">
+        <div class="title">🍜 午餐 · 怪噜范·贵阳小吃大排档</div>
+        <div class="desc">🔥 小红书/大众点评热门！丝娃娃、洋芋粑、豆腐圆子、卤味…一站式吃遍贵阳小吃！环境也很有老贵阳街头氛围感</div>
+        <div class="addr">📍 长岭北路云上方舟3楼（地铁1号线国际生态会议中心站D口步行410m）</div>
+        <span class="tag food">⭐ 人均¥40-60</span>
+        <span class="tag food">🕐 11:00-21:00</span>
+        <span class="tag food">📞 0851-88645580</span>
+        <a class="map-link" href="https://uri.amap.com/search?keyword=怪噜范云上方舟&city=贵阳" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">14:00</div></div>
+      <div class="dot-col"><div class="dot blue"></div></div>
+      <div class="content-col">
+        <div class="title">📸 CC PARK  & 贵州省博物馆</div>
+        <div class="desc">威尼斯风格室内商业街，超适合拍照！省博免费，了解贵州文化，都在附近步行可达</div>
+        <div class="addr">📍 省博物馆：观山湖区林城东路107号（地铁1号线国际生态会议中心站）</div>
+        <span class="tag spot">🎫 博物馆免费</span>
+        <a class="map-link" href="https://uri.amap.com/marker?position=106.6174,26.6533&name=贵州省博物馆" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">16:00</div></div>
+      <div class="dot-col"><div class="dot orange"></div></div>
+      <div class="content-col">
+        <div class="title">🥘 提前晚餐 · 贵厨酸汤牛肉（会展城店）</div>
+        <div class="desc">🔥 观山湖片区人气王！酸汤牛肉比酸汤鱼更过瘾，性价比超高，吃饱了才有力气蹦GAI！</div>
+        <div class="addr">📍 观山湖会展城附近（大众点评4.5分+）</div>
+        <span class="tag food">⭐ 人均¥60-80</span>
+        <span class="tag food">🔥 观山湖热门第1</span>
+        <a class="map-link" href="https://uri.amap.com/search?keyword=贵厨酸汤牛肉&city=贵阳" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Concert -->
+<div class="day-card" style="border-color: rgba(255,23,68,0.3);">
+  <div class="day-header" style="border-bottom-color: rgba(255,23,68,0.15);">
+    <div>
+      <div class="day-num">🎤 晚上 · GAI演唱会🔥</div>
+      <div class="day-date">17:30 - 22:30</div>
+    </div>
+    <div class="day-vibe" style="background:rgba(255,23,68,0.15);color:#ff1744;">🔥 今晚炸场</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">17:30</div></div>
+      <div class="dot-col"><div class="dot red"></div></div>
+      <div class="content-col">
+        <div class="title">🚕 酒店 → 贵阳奥体中心</div>
+        <div class="desc">都在观山湖区，打车约15分钟，提前出发不堵车</div>
+        <div class="addr">📍 贵阳市观山湖区云潭南路与石林东路交叉口</div>
+        <span class="tag transport">🚕 约¥20 · 15min</span>
+        <a class="map-link" href="https://uri.amap.com/marker?position=106.6369,26.6295&name=贵阳奥体中心" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">18:00</div></div>
+      <div class="dot-col"><div class="dot red"></div></div>
+      <div class="content-col">
+        <div class="title">📷 入场 · 拍照打卡</div>
+        <div class="desc">和舒宝在场馆外合影，买点周边，感受现场氛围！</div>
+        <span class="tag concert-t">🎫 提前准备好门票</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time" style="font-size:15px;">19:30</div></div>
+      <div class="dot-col"><div class="dot" style="background:#ff1744;width:14px;height:14px;box-shadow:0 0 12px rgba(255,23,68,0.6);"></div></div>
+      <div class="content-col">
+        <div class="title" style="font-size:17px;color:#ff1744;">🎤 GAI「REAL G」演唱会</div>
+        <div class="desc">中文说唱天花板！做自己才是最爽的！和舒宝一起蹦起来~ 🔥🔥🔥</div>
+        <span class="tag concert-t">⏱️ 时长约2.5h</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">22:00</div></div>
+      <div class="dot-col"><div class="dot green"></div></div>
+      <div class="content-col">
+        <div class="title">🚕 回酒店休息</div>
+        <div class="desc">打车回佳兰智能影院酒店，路上回味今晚的精彩演出！</div>
+        <span class="tag spot">🌙 好好休息~</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">22:30</div></div>
+      <div class="dot-col"><div class="dot purple"></div></div>
+      <div class="content-col">
+        <div class="title">🎬 酒店看电影</div>
+        <div class="desc">佳兰是智能影院酒店！和舒宝窝在被窝里看个电影，完美收尾~ 💕</div>
+        <span class="tag spot">🎬 影院客房</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 2 ===== -->
+<div class="section">
+  <div class="section-title"><span class="emoji">🗓️</span> Day 2 · 7月5日（周日）</div>
+  <div class="section-desc">🥟 早餐 → 🐒 黔灵山 → 🍜 小吃街扫荡 → 🏛️ 甲秀楼 → 🚄 回昆明</div>
+</div>
+
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-num">☀️ 白天 · 老城区打卡</div>
+      <div class="day-date">08:00 - 14:30</div>
+    </div>
+    <div class="day-vibe" style="background:rgba(68,138,255,0.15);color:#448aff;">逛吃逛吃</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">08:00</div></div>
+      <div class="dot-col"><div class="dot orange"></div></div>
+      <div class="content-col">
+        <div class="title">🥟 早餐 · 花溪牛肉粉</div>
+        <div class="desc">🔥 推荐「花溪王记牛肉粉」或「飞碗牛肉粉」—— 贵阳最出名的两家老字号，牛骨浓汤+黄牛肉，清晨来一碗元气满满！</div>
+        <div class="addr">📍 花溪王记总店：花溪区十字街（市区也有很多分店）</div>
+        <span class="tag food">⭐ 人均¥15-25</span>
+        <a class="map-link" href="https://uri.amap.com/search?keyword=花溪王记牛肉粉&city=贵阳" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">09:00</div></div>
+      <div class="dot-col"><div class="dot blue"></div></div>
+      <div class="content-col">
+        <div class="title">🚇 观山湖 → 老城区</div>
+        <div class="desc">地铁1号线直达，约30-40分钟（观山湖公园站→喷水池站/中山西路站）</div>
+        <span class="tag transport">🚇 地铁 · 约¥5</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">10:00</div></div>
+      <div class="dot-col"><div class="dot green"></div></div>
+      <div class="content-col">
+        <div class="title">🐒 黔灵山公园</div>
+        <div class="desc">🔥 小红书必打卡！门票只要¥5（2024年起免费开放）！看大熊猫🐼、喂猕猴🐒，和舒宝边爬边玩，山顶弘福寺俯瞰贵阳全景！注意猴子会抢吃的，别拿塑料袋~</div>
+        <div class="addr">📍 贵阳市云岩区枣山路187号（地铁1号线八鸽岩站）</div>
+        <span class="tag spot">🎫 免费/¥5</span>
+        <span class="tag spot">🕐 06:30-22:00</span>
+        <a class="map-link" href="https://uri.amap.com/marker?position=106.7029,26.6074&name=黔灵山公园" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">12:00</div></div>
+      <div class="dot-col"><div class="dot orange"></div></div>
+      <div class="content-col">
+        <div class="title">🍜 午餐 · 民生路小吃扫街</div>
+        <div class="desc">🔥 贵阳最火小吃街！一路吃过去：</div>
+        <div class="addr">📍 贵阳市云岩区民生路（近小十字）</div>
+        <div class="desc" style="margin-top:6px;">
+          🦆 <strong>但家香酥鸭</strong> — 民生路总店（24h营业），又香又酥又麻<br>
+          🍜 <strong>肠旺面</strong> — 民生路附近老字号，推荐"金牌肠旺面"或"南门口肠旺面"<br>
+          🧆 <strong>雷家豆腐圆子</strong> — 外酥里嫩，蘸辣椒面<br>
+          🧊 <strong>小舒冰浆</strong> — 夏天来碗芒果冰浆，解暑神器
+        </div>
+        <a class="map-link" href="https://uri.amap.com/search?keyword=但家香酥鸭民生路&city=贵阳" target="_blank">📍 但家香酥鸭导航</a>
+        <a class="map-link" href="https://uri.amap.com/search?keyword=民生路小吃&city=贵阳" target="_blank">📍 民生路导航</a>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">13:30</div></div>
+      <div class="dot-col"><div class="dot blue"></div></div>
+      <div class="content-col">
+        <div class="title">🏛️ 甲秀楼打卡</div>
+        <div class="desc">🔥 贵阳地标！明代古建筑，南明河畔。和舒宝拍照超出片📸</div>
+        <div class="addr">📍 贵阳市南明区翠微巷8号（从民生路步行约10分钟）</div>
+        <span class="tag spot">🎫 免费 · 周二至周日09:00-17:00</span>
+        <a class="map-link" href="https://uri.amap.com/marker?position=106.7086,26.5768&name=甲秀楼" target="_blank">📍 高德导航</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Return -->
+<div class="day-card">
+  <div class="day-header">
+    <div>
+      <div class="day-num">🚄 下午 · 返程回昆明</div>
+      <div class="day-date">14:30 - 17:00</div>
+    </div>
+    <div class="day-vibe">满载而归 🎒</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">14:30</div></div>
+      <div class="dot-col"><div class="dot blue"></div></div>
+      <div class="content-col">
+        <div class="title">🚕 甲秀楼 → 贵阳北站</div>
+        <div class="desc">打车约20分钟，建议15:00左右的车次</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="time-col"><div class="time">15:00</div></div>
+      <div class="dot-col"><div class="dot" style="background:#00c853;width:12px;height:12px;"></div></div>
+      <div class="content-col">
+        <div class="title">🚄 贵阳北站 → 昆明南站</div>
+        <div class="desc">高铁2h回昆明，GAI的歌声还在耳边回响~ 🎤 带着满满的回忆回家！</div>
+        <span class="tag transport">🚄 约¥212/人 · 2h</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Food Guide -->
+<div class="section">
+  <div class="section-title"><span class="emoji">🍜</span> 贵阳必吃美食 · 完整清单</div>
+  <div class="section-desc">🔥 小红书+大众点评精选，全部有确切地址</div>
+</div>
+
+<div class="food-grid">
+  <div class="food-card">
+    <div class="food-icon">🥟</div>
+    <div class="food-name">丝娃娃</div>
+    <div class="food-desc">非遗小吃！薄饼包十几种蔬菜丝，灌灵魂酸汤蘸水，清爽开胃</div>
+    <div class="food-addr">📍 怪噜范·云上方舟3楼</div>
+    <div class="food-rating">⭐ 小红书热门 · 人均¥40</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🍜</div>
+    <div class="food-name">肠旺面</div>
+    <div class="food-desc">贵阳头牌！血嫩面脆辣香，寓意"常旺"。推荐金牌肠旺面/南门口</div>
+    <div class="food-addr">📍 民生路/小十字附近老店</div>
+    <div class="food-rating">⭐ 贵阳必吃TOP1 · 人均¥15</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🐟</div>
+    <div class="food-name">酸汤鱼 · 老凯俚</div>
+    <div class="food-desc">🔥 贵阳最火酸汤鱼！总店人气爆棚，酸汤开胃，有民族表演</div>
+    <div class="food-addr">📍 省府路12号（近贵山大酒店）</div>
+    <div class="food-rating">⭐ 大众点评4.5分 · 人均¥79</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🥩</div>
+    <div class="food-name">花溪牛肉粉</div>
+    <div class="food-desc">牛骨浓汤+黄牛肉！推荐王记或飞碗，贵阳人早餐灵魂</div>
+    <div class="food-addr">📍 花溪王记总店：花溪十字街</div>
+    <div class="food-rating">⭐ 老字号 · 人均¥15-25</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🥘</div>
+    <div class="food-name">酸汤牛肉 · 贵厨</div>
+    <div class="food-desc">🔥 观山湖排队王！酸汤牛肉比鱼更过瘾，性价比超高</div>
+    <div class="food-addr">📍 会展城附近（多家分店）</div>
+    <div class="food-rating">⭐ 人均¥60-80 · 排队预警</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🦆</div>
+    <div class="food-name">但家香酥鸭</div>
+    <div class="food-desc">始于1987！又香又酥又麻，24h营业。民生路总店必打卡</div>
+    <div class="food-addr">📍 云岩区民生路31号（近小十字）</div>
+    <div class="food-rating">⭐ 小红书必吃 · 人均¥25</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🧊</div>
+    <div class="food-name">冰浆</div>
+    <div class="food-desc">夏天绝配！水果+冰块打的冰沙，推荐芒果/黄瓜口味</div>
+    <div class="food-addr">📍 小舒冰浆（民生路/多家分店）</div>
+    <div class="food-rating">⭐ 解暑神器 · 人均¥10</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🧆</div>
+    <div class="food-name">豆腐圆子</div>
+    <div class="food-desc">外酥里嫩蘸辣椒面，雷家豆腐圆子最出名</div>
+    <div class="food-addr">📍 民生路/多家分店</div>
+    <div class="food-rating">⭐ 贵阳特色小吃 · 人均¥10</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🥘</div>
+    <div class="food-name">烙锅</div>
+    <div class="food-desc">贵州版铁板烧！鸡皮金针菇、洋芋粑必点，夜宵首选</div>
+    <div class="food-addr">📍 观山湖区红街/青云市集</div>
+    <div class="food-rating">⭐ 夜宵之王 · 人均¥40</div>
+  </div>
+  <div class="food-card">
+    <div class="food-icon">🍡</div>
+    <div class="food-name">怪噜饭</div>
+    <div class="food-desc">贵阳特色炒饭，糟辣椒+各种配菜，非遗美食</div>
+    <div class="food-addr">📍 怪噜范·云上方舟3楼</div>
+    <div class="food-rating">⭐ 非遗美食 · 人均¥20</div>
+  </div>
+</div>
+
+<!-- Tips -->
+<div class="tips-section">
+  <h3>💡 出行小贴士</h3>
+  <div class="tip-item"><div class="tip-icon">☀️</div><div>7月贵阳平均25°C左右，避暑胜地！带把伞预防阵雨</div></div>
+  <div class="tip-item"><div class="tip-icon">👟</div><div>Day2要走不少路（黔灵山爬山+小吃街暴走），穿舒服的鞋子</div></div>
+  <div class="tip-item"><div class="tip-icon">🎒</div><div>演唱会别带专业相机/自拍杆，轻装上阵；带小风扇，场馆人多</div></div>
+  <div class="tip-item"><div class="tip-icon">🐒</div><div>黔灵山公园的猴子会抢吃的！别拿塑料袋/食物外露！</div></div>
+  <div class="tip-item"><div class="tip-icon">💰</div><div>预算参考：高铁约¥850（两人往返）+ 酒店已订 + 吃喝玩乐约¥500-800 + 门票已买 ✅</div></div>
+  <div class="tip-item"><div class="tip-icon">💕</div><div>和舒宝一起：观山湖散步→CC PARK拍照→黔灵山看猴子→演唱会蹦迪→酒店看电影，浪漫满分！</div></div>
+</div>
+
+<div class="footer">
+  🐴 小马制作 · 祝华帅和舒宝(杨舒)贵阳之旅玩得开心！🎤🔥💕<br>
+  在线版 · 打开即用
+</div>
+
+</body>
+</html>
